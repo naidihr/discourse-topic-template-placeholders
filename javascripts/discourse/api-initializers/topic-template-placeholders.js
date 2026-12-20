@@ -54,7 +54,10 @@ export default apiInitializer((api) => {
   // 1. Show the template as the composer's placeholder text.
   api.registerValueTransformer(
     "composer-editor-reply-placeholder",
-    ({ value, context: { model } }) => {
+    ({ value, context }) => {
+      // Core passes the composer service here; the composer itself is its
+      // `model`. Accept either, in case that changes.
+      const model = context?.model?.model ?? context?.model;
       if (!model) {
         return value;
       }
